@@ -1,0 +1,5 @@
+metric	received	scheduled	delivery_percent
+West	9	10	90
+East	15	30	50
+Mean of station rates	-	-	70
+All scheduled signals	24	40	70

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this method with the Git commit used in your review."
+type: software
+title: "ScienceRecheck: Methodology for checking published scientific claims"
+authors:
+  - name: ScienceRecheck
+repository-code: "https://github.com/ScienceRecheck/methodology"
+license: MIT
+version: "1.0.0"

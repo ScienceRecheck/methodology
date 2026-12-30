@@ -1,0 +1,5 @@
+id	status	sources	location	observation	limitation	test
+DEMO-01	consistent	S01	S01 row 4 including header	The two station rates average to the reported 70%.	This gives each station equal weight.	Average 9/10 and 15/30.
+DEMO-02	discrepancy	S01	S01 row 5 including header	24 of 40 is 60%. The printed 70% is 10 percentage points higher.	The calculation cannot identify how the value entered the table.	Add station counts and divide total received by total scheduled.
+DEMO-03	published correction	S01 S02	S01 row 5 and S02 lines 3-5	The fictional notice corrects the overall rate to 60% and retains the station mean.	The notice does not document the original calculation.	Compare each rate in the notice with the count-based calculation.
+DEMO-04	open question	S01 S02	S01 row 5 and S02 lines 7-8	The two rates fall on opposite sides of the 65% flag threshold.	The historical decision is unknown.	Check a dated decision log and the inputs used at the time.

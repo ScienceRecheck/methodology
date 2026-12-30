@@ -1,0 +1,15 @@
+# Keep working inputs and local review material out of public commits.
+/private/
+/work/
+/inputs/
+/reviews/
+*.pdf
+*.zip
+*.tar*
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

@@ -1,0 +1,3 @@
+id	title	version	locator	accessed	sha256
+S01	Fictional signal bulletin	1	bulletin.tsv	2026-12-28	99a389462ed3d8b7c33f9bcbfda44e2abf1c88083ec786ac6c4e61f02fe18b2c
+S02	Fictional correction to the signal bulletin	Notice for version 1	notice.txt	2026-12-30	bf06a955889a2d776768fce701138bafe7bdd92096d24760e9fc508f523b1e81

@@ -1,0 +1,8 @@
+Fictional correction to the signal bulletin, version 1
+
+In the row "All scheduled signals", replace 70% with 60%.
+This row counts each scheduled signal once. The mean of station rates
+gives equal weight to the two stations and remains 70%.
+
+The monitoring rule flags delivery below 65% of all scheduled signals.
+The historical decision log is unavailable.
