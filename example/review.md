@@ -40,6 +40,8 @@ AI assisted with the fictional materials, code and explanation. The arithmetic i
 
 ## Revision history
 
+The [machine-readable history](history.tsv) preserves the initial error and the revised assessment. The [exercise](worksheet.md) demonstrates why a mean of rates should be held for separate review.
+
 | Illustrative date | ID | Change and reason |
 |---|---|---|
 | 2026-12-28 | DEMO-01 | Initial alert after applying the pooled denominator to both rows. |

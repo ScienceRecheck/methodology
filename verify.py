@@ -8,6 +8,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+HISTORY = "event date finding previous status disposition alternative test evidence".split()
 HEADERS = {
     "sources.tsv": "id title version locator accessed sha256".split(),
     "findings.tsv": "id status sources location observation limitation test".split(),
@@ -38,6 +39,35 @@ def table(path, columns):
     return records
 
 
+def check_history(path, findings):
+    """Validate the chronological trail against each current finding."""
+    events = table(path, HISTORY)
+    last = {}
+    dates = {}
+    for event, row in events.items():
+        key = row["finding"]
+        require(key in findings, f"{event}: unknown finding {key}")
+        stamp = date.fromisoformat(row["date"])
+        require(stamp.isoformat() == row["date"], f"{event}: expected YYYY-MM-DD")
+        require(stamp >= dates.get(key, date.min), f"{event}: event out of order")
+        require(row["previous"] == last.get(key, "-"), f"{event}: broken history chain")
+        require(row["status"] in STATUSES, f"{event}: unknown status")
+        allowed = {"rechecked", "revised", "false alarm", "withdrawn"} if key in last else {"initial"}
+        require(row["disposition"] in allowed, f"{event}: invalid disposition")
+        if row["disposition"] == "false alarm":
+            require(row["status"] == "consistent", f"{event}: unresolved false alarm")
+        if row["disposition"] == "withdrawn":
+            require(row["previous"] != row["status"], f"{event}: record the replacement status")
+        if row["disposition"] == "rechecked":
+            require(row["previous"] == row["status"], f"{event}: use revised for status changes")
+        require(all(row[k] != "-" for k in ("alternative", "test", "evidence")),
+                f"{event}: document the alternative, test and evidence")
+        dates[key], last[key] = stamp, row["status"]
+    require(last == {key: row["status"] for key, row in findings.items()},
+            "History missing or inconsistent with current findings")
+    return events
+
+
 def check_records(folder):
     sources, findings = (table(folder / name, fields) for name, fields in HEADERS.items())
     for key in (*sources, *findings):
@@ -57,6 +87,8 @@ def check_records(folder):
         require(len(refs) == len(set(refs)), f"{key}: repeated source ID")
         for ref in refs:
             require(ref in sources, f"{key}: unknown source {ref}")
+    if (folder / "history.tsv").exists():
+        check_history(folder / "history.tsv", findings)
     return sources, findings
 
 
@@ -113,19 +145,20 @@ def replay(folder, sources, findings):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path, nargs="?", help="Check only the two TSV registers here")
+    parser.add_argument("folder", type=Path, nargs="?", help="Check source, finding and optional history registers")
     args = parser.parse_args()
     folder = args.folder or ROOT / "example"
     try:
         sources, findings = check_records(folder)
         if args.folder is None:
-            for name, columns in HEADERS.items():
+            for name, columns in {**HEADERS, "history.tsv": HISTORY}.items():
                 text = (ROOT / "templates" / name).read_text(encoding="utf-8")
                 require(text.splitlines() == ["\t".join(columns)], f"Template mismatch in {name}")
             replay(folder, sources, findings)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Check failed: {error}\n")
-    print(f"OK | {len(sources)} sources | {len(findings)} findings")
+    trail = "checked" if (folder / "history.tsv").exists() else "absent"
+    print(f"OK | {len(sources)} sources | {len(findings)} findings | History {trail}")
 
 
 if __name__ == "__main__":

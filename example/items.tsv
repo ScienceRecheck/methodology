@@ -1,0 +1,11 @@
+id	source	date	language	location	kind	text	credit	axis	values
+T1	Memo-v1	2025-01-02	fr	p1	text	La balise cesse de répondre après la pluie.	original	-	-
+T2	Digest-v2	2025-05-01	en	p4	text	The beacon stops responding after rain.	credits Memo p1	-	-
+T3	Weather	2025-02-01	es	p1	text	La lluvia cae sobre el puerto.	other topic	-	-
+M1	Memo-v1	2025-01-02	fr	p2	method	Médiane sur trois nuits.	original	-	-
+M2	Digest-v2	2025-05-01	es	p3	method	Mediana de tres noches.	standard method	-	-
+F1	Memo-v1	2025-01-02	fr	fig1	figure	Pertes de la balise.	original	night1-4_pct	5,5 12 9 10
+F2	Digest-v2	2025-05-01	en	fig2	figure	Beacon losses.	credits Memo fig1	night1-4_pct	5.5 12 9 10
+F3	Weather	2025-02-01	es	fig1	figure	Lluvia.	other axis	month1-4_mm	5.5 12 9 10
+R1	Memo-v1	2025-01-02	fr	table2	result	Pertes de la balise.	original	night1-3_pct	5 12 9
+R2	Digest-v2	2025-05-01	es	table1	result	Pérdidas de la baliza.	no local credit observed	night1-3_pct	5 12 8

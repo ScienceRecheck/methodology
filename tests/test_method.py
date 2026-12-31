@@ -67,6 +67,9 @@ class RecordTests(unittest.TestCase):
 
     def test_status_change_in_example(self):
         self.replace("findings.tsv", "consistent", "discrepancy")
+        with self.assertRaisesRegex(ValueError, "inconsistent with current"):
+            check_records(self.folder)
+        self.folder.joinpath("history.tsv").unlink()
         with self.assertRaisesRegex(ValueError, "Example status"):
             replay(self.folder, *check_records(self.folder))
 

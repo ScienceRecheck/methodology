@@ -1,5 +1,7 @@
 # ScienceRecheck · Methodology
 
+[Download v1.1.0](https://github.com/ScienceRecheck/methodology/releases/tag/v1.1.0) · [Release history](CHANGELOG.md) · [Table checks](SCREENING.md) · [Multilingual comparisons](COMPARISON.md)
+
 **How can a reader tell whether a published result holds up?** Pick one claim, identify the exact source, and give someone else a test that could change your conclusion.
 
 [Review protocol](METHOD.md) · [Worked example](example/review.md) · [Templates](templates/README.md) · [Charter](CHARTER.md) · [Corrections](CONTRIBUTING.md)
@@ -23,12 +25,28 @@ The [review](example/review.md) shows how a reviewer can get this wrong, correct
 python3 -B verify.py
 ```
 
+## Run the offline tools
+
+Use Python 3.10 or later from the repository root. No external packages or network access are needed.
+
+```bash
+python3 -B screen.py example/reading-A.tsv example/reading-B.tsv
+python3 -B compare.py example/items.tsv example/glossary.tsv
+```
+
+The [table exercise](example/worksheet.md) tests two simulated readings. Of 17 rows, five fit, eight need review and four are skipped. Try changing a denominator or the precision of a single reading to see what the checker can detect.
+
+The [multilingual exercise](COMPARISON.md) compares passages and numerical series in English, French and Spanish. Its four candidates include a credited figure and a standard method. Inspect the sources and try to disprove an alert before reporting a discrepancy.
+
 ## Start a review
 
 | Your task | Where to start |
 |---|---|
 | Define a question and decide what would count as agreement | [Review protocol](METHOD.md) and [blank review](templates/review.md) |
 | Recalculate a result, compare figures or examine attribution | [Practical checks](CHECKS.md) |
+| Independently enter a table and test the agreed values | [Table guide](SCREENING.md) and [blank reading](templates/reading.tsv) |
+| Compare earlier wording, methods, plots and results | [Multilingual guide](COMPARISON.md) |
+| Test an ordinary explanation and preserve a false alarm | [Challenge record](templates/challenge.md) and [correction history](example/history.tsv) |
 | Use AI to propose tests and check its work | [AI guide and reusable prompt](AI.md) |
 | Track source versions, conclusions and limitations | [Record formats](templates/README.md) and [completed register](example/findings.tsv) |
 | Challenge a conclusion or report a mistake in this method | [Contribution guide](CONTRIBUTING.md) |
@@ -37,4 +55,4 @@ python3 -B verify.py
 
 ## Reuse and citation
 
-The method, templates, example and code are available under the [MIT License](LICENSE). When citing the method, include the [project citation](CITATION.cff) and the Git commit you used. This edition was drafted with AI assistance.
+The method, templates, example and code are available under the [MIT License](LICENSE). When citing the method, include the [project citation](CITATION.cff) and the Git commit you used. This edition was drafted with AI assistance. [Impossible numbers](https://github.com/faulty-data/impossible-numbers) inspired parts of the independent table-checking workflow.

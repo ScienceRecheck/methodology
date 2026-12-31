@@ -46,4 +46,23 @@ After adding at least one source and one finding, run this from the repository r
 python3 -B verify.py reviews/first
 ```
 
-This checks fields, identifiers, references, dates, status labels and digest format. It reads only the two tables. It never follows a locator or sends data. Verify the source bytes separately. Passing the checks cannot validate an interpretation. Without a directory argument the tool also checks the bundled fictional source files and repeats the example calculation.
+This checks fields, identifiers, references, dates, status labels and digest format. It reads the two tables and an optional history. It never follows a locator or sends data. Verify the source bytes separately. Passing the checks cannot validate an interpretation. Without a directory argument the tool also checks the bundled fictional source files and repeats the example calculation.
+
+## Correction history
+
+Copy [history.tsv](history.tsv) into your review when ready to record every current finding. Use the same seven statuses as the findings register. Append a row for every decision in date order within that finding. Preserve earlier versions with version control or dated snapshots.
+
+| Field | What to enter |
+|---|---|
+| event, date, finding | Unique event ID, YYYY-MM-DD and a finding ID. |
+| previous, status | Previous and new status. Start each chain with a dash in previous. |
+| disposition | Start with `initial`. Then use `rechecked` for the same status, `revised`, `false alarm` for a resolved consistent result, or `withdrawn` when retracting an earlier claim. |
+| alternative, test, evidence | Explain the competing reading, discriminating test and evidence, with locators and the reason for the change. |
+
+The verifier checks chronology, links, continuity and agreement of final statuses with the register. A file alone cannot prove that events were never removed. See the [fictional history](../example/history.tsv).
+
+## Additional working files
+
+- Give each reader a separate blank [reading](reading.tsv) and the [instructions](../SCREENING.md). Save the comparison output privately.
+- Record explanations in [challenge.md](challenge.md). Keep unsuccessful attempts and the conditions for reopening an issue.
+- Pair [items.tsv](items.tsv) with [glossary.tsv](glossary.tsv) for [cross-language comparisons](../COMPARISON.md).

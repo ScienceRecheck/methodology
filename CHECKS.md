@@ -19,6 +19,8 @@ Compare `page-3.txt` with `page-3.png`. Record the renderer version, resolution 
 
 ## Tables and reported statistics
 
+Start with [two independent readings](SCREENING.md). Use the offline checker for supported relationships and keep a separate record of missing inputs. Test the checker against a valid case and a deliberately altered one, as in the [practice exercise](example/worksheet.md).
+
 1. Copy the row and column headings with the values. Verify the denominator, exclusions, units, weights and whether the inputs are nominal settings or observations. Check totals and at least one nearby value.
 2. Write the formula symbolically. Calculate with full available precision and round only at the end. Report the signed difference with units. For percentages, distinguish percentage points from relative change. A relative error needs a specified, nonzero baseline.
 3. If inputs were rounded, propagate the plausible input ranges. For example, an input printed as 2.0 to the nearest tenth could span about 1.95 to 2.05. Recalculating with 2.0000 alone can overstate a conflict. Treat measurement uncertainty separately.
@@ -45,6 +47,8 @@ Compare `page-3.txt` with `page-3.png`. Record the renderer version, resolution 
 **Limit.** Two plots can agree to drawing precision after rescaling. Establishing shared raw observations requires evidence linking the plots to the original records. An image transformation alone cannot establish deception.
 
 ## Text, attribution and version history
+
+Use the [multilingual comparison guide](COMPARISON.md) to preserve translated concepts, dated passages and aligned figure values. Check matches in the original language and record who reviewed the translation.
 
 - Build a timeline with dates for submission, revision, publication, deposit and correction where available. A later source archive may differ from the published version. Check the actual earlier page before making a claim about priority.
 - Describe tokenization, treatment of accents and ligatures, line-break repair, case folding and exclusions. Save the original page locations. Inspect matches in context, including bibliography, titles, affiliations and standard technical phrases.

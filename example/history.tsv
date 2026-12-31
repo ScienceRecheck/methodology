@@ -1,0 +1,6 @@
+event	date	finding	previous	status	disposition	alternative	test	evidence
+E01	2026-12-28	DEMO-01	-	discrepancy	initial	The mean might weight stations equally.	Check whether 24/40 gives 70%.	S01 row 4 differs from the pooled 60%.
+E02	2026-12-29	DEMO-01	discrepancy	consistent	false alarm	The row weights stations equally.	Average the station rates and read the row heading.	S01 row 4 is 70%. We withdraw the pooled comparison for this row.
+E03	2026-12-29	DEMO-02	-	discrepancy	initial	The row might describe the average station.	Compare the label with a weighted average.	S01 row 5 covers signals and requires 60%.
+E04	2026-12-30	DEMO-03	-	published correction	initial	The notice might change both summaries.	Read both statements.	S02 lines 3–5 only change the pooled rate.
+E05	2026-12-30	DEMO-04	-	open question	initial	A reviewer may have used the corrected value.	Look for a dated decision log.	The rule in S02 is known but the log is unavailable.

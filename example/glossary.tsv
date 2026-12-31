@@ -1,0 +1,16 @@
+id	language	expression	concept
+G01	fr	pluie	rain
+G02	en	rain	rain
+G03	es	lluvia	rain
+G04	fr	balise	beacon
+G05	en	beacon	beacon
+G06	es	baliza	beacon
+G07	fr	médiane	median
+G08	en	median	median
+G09	es	mediana	median
+G10	fr	trois nuits	three nights
+G11	en	three nights	three nights
+G12	es	tres noches	three nights
+G13	fr	pertes	losses
+G14	en	losses	losses
+G15	es	pérdidas	losses

@@ -21,13 +21,19 @@ Before the decisive test, specify the rule for agreement and why it fits the pre
 
 Read the rendered page, its caption, footnotes, definitions and references. Compare the extraction with the original, especially signs, exponents, column order and subscripts. If you cannot read a critical detail, record the limitation.
 
+For table checks, have two readers independently enter the same relationships from the original pages. Keep the two files separate until both are complete. [Compare the readings](SCREENING.md) and preserve disagreements before adjudication. If only one reading is available, mark the evidence preliminary.
+
 ## 3. Report the scope of the search
+
+For prior work, search in the languages of the sources and likely predecessors. Record both original terms and translations. Compare wording, methods, figures and numerical results as distinct questions. Retain the [glossary and dated comparisons](COMPARISON.md) and examine the actual sources of every candidate.
 
 For a collection, state how sources entered the inventory, which were excluded and why. Group versions of one work and identify common data or authors. Keep separate counts of files, works, pages, pairs screened, alerts, items inspected by a person and claims actually tested. Record missing files and failed extractions.
 
 For a similarity search, save the normalization rules, thresholds, coordinates and software versions. Test the screen on known matches and on unrelated examples with similar formatting. Inspect some results just below the cutoff. Report any missed controls. A targeted selection cannot estimate the prevalence of errors or misconduct.
 
 ## 4. Try to disprove the initial reading
+
+Complete a [challenge record](templates/challenge.md) for each unresolved alert. Check transcription, versions, weighting, statistical assumptions, rounding and your own implementation. If one explanation survives, say what evidence would distinguish it from the alternatives.
 
 Choose a [check suited to the evidence](CHECKS.md). Work from the printed definitions first. Keep proposed repairs in a separate calculation. Change one assumption at a time and record how much the result moves. Include negative results and failed approaches that affect the interpretation.
 
@@ -58,6 +64,8 @@ Trace the disputed value into the next formula, plot or decision. Compare the pr
 Before release, rerun the documented steps in a clean directory. Check links and version identifiers, compare results with saved outputs and review what the archive and Git history expose. Share only material that can be made public. Follow the [charter](CHARTER.md) for serious allegations, privacy and responses.
 
 ## 7. Make corrections visible
+
+Keep a [dated history](templates/README.md#correction-history), including resolved false alarms. Append each decision and link its evidence. Run `verify.py` to check the chain against the current register when a history is present.
 
 For a challenge, reproduce the proposed test and record both interpretations. Keep the ID, date the change, identify the decisive evidence and update the register, review and all summaries together. Mark withdrawn claims clearly. Preserve earlier reasoning without leaving a stale headline in place.
 

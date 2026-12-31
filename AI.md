@@ -24,10 +24,19 @@ input is missing, identify it. Mark any inference based only on extracted
 text. Check the original layout, captions, references and units when
 available. Distinguish previous versions and correction notices.
 
+Keep independent table readings blind to each other. Record any common
+OCR or software and preserve conflicting entries. If only one reading
+exists, label it. Never claim independence for simulated readers.
+For prior work, inspect original and translated wording, methods,
+figure coordinates and results separately. Record the scope of credit.
+
 Before calculating, state a rule for agreement, a positive control,
 a negative control and a competing explanation. Record which decisions
 followed an initial look at the result. Test the printed claim before
 trying any repair. Try to falsify your own interpretation.
+Test denominators, rounding, statistical conventions, earlier versions
+and your own code. Keep the original result, false alarms and later
+corrections in chronological order under the same finding ID.
 
 Give the source location, inputs, formula or command, observed output,
 uncertainty, alternative explanation and effect on the conclusion.

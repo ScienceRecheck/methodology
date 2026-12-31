@@ -12,10 +12,12 @@ Issues and pull requests are public. Use synthetic data or public references you
 
 1. Edit the method or example in English. Preserve source identifiers and existing finding IDs. Describe any changed conclusion in the revision history and update summaries that rely on it.
 2. If a change affects a calculation, include a case that works and a case that would expose a mistake. Keep the example offline and reproducible with standard Python.
-3. Run both commands from the repository root with Python 3.10 or later.
+3. Run these commands from the repository root with Python 3.10 or later.
 
 ```bash
 python3 -B verify.py
+python3 -B screen.py example/reading-A.tsv example/reading-B.tsv
+python3 -B compare.py example/items.tsv example/glossary.tsv
 python3 -B -m unittest discover -s tests
 ```
 
